@@ -1,24 +1,13 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Stack } from "expo-router";
+import React from "react";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack screenOptions={{ headerTitleStyle: { fontWeight: "900" } }}>
+      <Stack.Screen name="index" options={{ title: "RentCar Express" }} />
+      <Stack.Screen name="catalogo" options={{ title: "Catálogo" }} />
+      <Stack.Screen name="costo_dias" options={{ title: "Costo por días" }} />
+      <Stack.Screen name="costo_total_alquiler" options={{ title: "Costo total" }} />
+    </Stack>
   );
 }
